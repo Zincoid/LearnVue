@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML示例</title>
+    <style>
+        /* 主容器 */
+        #main-container {
+            width: 80%;
+            margin: 0 auto;
+        }
+        /* 顶部导航 */
+        .top-nav {
+            background-color: #dddddd;
+            padding: 10px 20px;
+            display: flex;  /* 弹性布局 */
+            justify-content: space-between;  /* 主轴两端对齐 */
+            align-items: center;  /* 侧轴居中对齐 */
+        }
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: black;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        .logout-link {
+            text-decoration: none;
+            color: #333;
+        }
+        .logout-link:hover {
+            text-decoration: underline;
+        }
+        /* 搜索表单 */
+        .search-form {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 0;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-group label {
+            font-weight: 500;
+            color: #333;
+        }
+        .form-group input,
+        .form-group select {
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 50px;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        .btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-query {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-query:hover {
+            background-color: #0069d9;
+        }
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-reset:hover {
+            background-color: #5a6268;
+        }
+        /* 表格展示区 */
+        .table-container {
+            padding: 20px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background-color: white;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            text-align: center;
+        }
+        .data-table td {
+            text-align: center;
+            vertical-align: middle;
+        }
+        .data-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e9ecef;
+        }
+        .btn-edit,
+        .btn-delete {
+            padding: 4px 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin: 0 3px;
+            transition: background-color 0.2s;
+        }
+        .btn-edit {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .btn-edit:hover {
+            background-color: #e0a800;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+        /* 页脚版权区域 */
+        .footer {
+            background-color: #666666;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .footer .company-name {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .footer .copyright {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div id="main-container">
+        <div class="top-nav">
+            <div class="title">Tlias智能学习辅助系统</div>
+            <a href="#" class="logout-link">退出登录</a>
+        </div>
+        <form class="search-form" id="searchForm">
+            <div class="form-group">
+                <label for="name">姓名：</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+                <label for="gender">性别：</label>
+                <select id="gender" name="gender">
+                    <option value="">-</option>
+                    <option value="1">男</option>
+                    <option value="2">女</option>
+                </select>
+                <label for="position">职位：</label>
+                <select id="position" name="position">
+                    <option value="">-</option>
+                    <option value="1">班主任</option>
+                    <option value="2">讲师</option>
+                    <option value="3">学工主管</option>
+                    <option value="4">教研主管</option>
+                    <option value="5">咨询师</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-query">查询</button>
+                <button type="reset" class="btn btn-reset">清空</button>
+            </div>
+        </form>
+        <!-- 表格展示区 -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>性别</th>
+                        <th>头像</th>
+                        <th>职位</th>
+                        <th>咨询时长</th>
+                        <th>入职日期</th>
+                        <th>最后操作时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>张三</td>
+                        <td>男</td>
+                        <td><img src="note/image-1.png" alt="头像" class="avatar"></td>
+                        <td>班主任</td>
+                        <td>240小时</td>
+                        <td>2024-03-15</td>
+                        <td>2024-05-20 14:30:00</td>
+                        <td>
+                            <button class="btn-edit" onclick="editRow(this)">编辑</button>
+                            <button class="btn-delete" onclick="deleteRow(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>李四</td>
+                        <td>女</td>
+                        <td><img src="note/image-2.png" alt="头像" class="avatar"></td>
+                        <td>讲师</td>
+                        <td>180小时</td>
+                        <td>2024-01-20</td>
+                        <td>2024-05-19 10:15:00</td>
+                        <td>
+                            <button class="btn-edit" onclick="editRow(this)">编辑</button>
+                            <button class="btn-delete" onclick="deleteRow(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>王五</td>
+                        <td>男</td>
+                        <td><img src="note/image-3.png" alt="头像" class="avatar"></td>
+                        <td>咨询师</td>
+                        <td>320小时</td>
+                        <td>2023-11-08</td>
+                        <td>2024-05-21 09:00:00</td>
+                        <td>
+                            <button class="btn-edit" onclick="editRow(this)">编辑</button>
+                            <button class="btn-delete" onclick="deleteRow(this)">删除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- 页脚版权区域 -->
+        <div class="footer">
+            <div class="company-name">江苏传智播客教育科技股份有限公司</div>
+            <div class="copyright">版权所有 Copyright 2006-2024 All Rights Reserved</div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const gender = document.getElementById('gender').value;
+            const position = document.getElementById('position').value;
+            console.log('查询条件:', { name, gender, position });
+            alert('查询功能：姓名=' + name + ', 性别=' + gender + ', 职位=' + position);
+        });
+        function editRow(btn) {
+            const row = btn.parentElement.parentElement;
+            const name = row.cells[0].textContent;
+            alert('编辑：' + name);
+        }
+        function deleteRow(btn) {
+            const row = btn.parentElement.parentElement;
+            const name = row.cells[0].textContent;
+            if (confirm('确定要删除 ' + name + ' 吗？')) {
+                row.remove();
+            }
+        }
+    </script>
+</body>
+</html>

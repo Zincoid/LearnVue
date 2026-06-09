@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax入门</title>
+</head>
+<body>
+    <!-- Axios演示 -->
+    <div>
+        <h2>Axios演示</h2>
+        <button onclick="sendAxiosGet()">GET</button>
+        <button onclick="sendAxiosPost()">POST</button>
+    </div>
+    <!-- 响应结果展示区域 -->
+    <div>
+        <pre id="result"></pre>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // 显示结果
+        function showResult(method, url, response) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+【${method}】
+URL: ${url}
+
+响应结果:
+${JSON.stringify(response, null, 2)}
+            `;
+        }
+
+        // Axios GET
+        function sendAxiosGet(url = 'https://jsonplaceholder.typicode.com/todos/1') {
+            axios.get(url)
+            .then(response => {
+                showResult('Axios GET', url, response.data);
+            })
+            .catch(error => {
+                showResult('Axios GET', url, { error: error.message });
+            });
+        }
+
+        // Axios POST
+        function sendAxiosPost(url = 'https://jsonplaceholder.typicode.com/posts') {
+            axios.post(url, {
+                title: 'foo',
+                body: 'bar',
+                userId: 1
+            })
+            .then(response => {
+                showResult('Axios POST', url, response.data);
+            })
+            .catch(error => {
+                showResult('Axios POST', url, { error: error.message });
+            });
+        }
+    </script>
+</body>
+</html>

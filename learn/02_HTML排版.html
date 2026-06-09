@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【HTML】排版</title>
+    <style>
+        /* 内部样式 */
+        span {  /* 元素选择器 */
+            color: #b2b2b2;
+        }
+        .cls {  /* 类选择器 */
+            color: red;
+        }
+        #id {  /* id选择器 */
+            color: blue;
+        }
+        /* 优先级：类选择器 > 元素选择器 > id选择器 */
+
+        a {
+            /* 去除超链接下划线 */
+            text-decoration: none;
+        }
+        p {
+            /* 设置行高 */
+            line-height: 2;  /* 行高倍数或像素值 */
+            /* 首行缩进 */
+            text-indent: 2em;
+        }
+        .main-container {
+            /* 容器宽度 */
+            width: 70%;
+            /* 水平居中 */
+            margin: 0 auto;
+        }
+    </style>
+    <!-- 外部样式 -->
+    <!-- <link rel="stylesheet" href="./css/news.css"> -->
+</head>
+<body>
+<div class="main-container">
+    <!-------------- 新闻标题 -------------->
+    <h1>新闻标题</h1>
+    <a href="https://www.baidu.com" target="_blank">主页</a>
+
+    <!-- 行内样式 -->
+    <!-- <span style="color: gray;">2024-06-01 10:00:00</span> -->
+     
+    <span>2024-06-01 10:00:00</span>
+    <span class="cls" id="id">测试文本</span>
+    <span class="cls">测试文本</span>
+    <span id="id">测试文本</span>
+    <br> <!-- 换行标签 -->
+
+    <!-------------- 新闻内容 -------------->
+    <!-- video/audio 标签属性
+        src：视频文件的路径
+        controls：添加视频控制条
+        autoplay：自动播放
+        width：视频宽度
+        height：视频高度
+            单位：px（像素）或%（百分比）
+    -->
+    <br><video src="../../public/video.mp4" controls width="100%"></video>
+    <br><audio src="../../public/audio.mp3" controls></audio>
+    <p>
+        <b>段落一</b>：  <!-- &nbsp; 空格标签 -->
+        内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容。
+    </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+    <p>
+        <strong>段落二</strong>：
+        内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容。
+    </p>
+    <!-- image 标签属性
+        src：图片文件的路径
+        alt：图片描述文本
+        width：图片宽度
+        height：图片高度
+            单位：px（像素）或%（百分比）
+    -->
+    <img src="../../public/picture.png" alt="图片描述" width="300px">
+</div>
+</body>
+</html>

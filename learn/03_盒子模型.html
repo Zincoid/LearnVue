@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【HTML】盒子模型</title>
+    <style>
+        body {
+            margin: 0;  /* body有默认外边距 */
+        }
+        #div1 {
+            width: 200px;
+            height: 100px;
+            background-color: red;
+            margin: 20px auto;  /* 上下20px，左右自动居中 */
+            padding: 20px;
+            border: 5px solid black;
+            box-sizing: content-box;  /* 默认值，宽高不包含padding和border */
+            word-break: break-all;  /* 自动换行 */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div1">
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    </div>
+    <div id="div2">
+        BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    </div>
+    <span id="span1">
+        CCCCCCCCCCCCCCCCCC
+    </span>
+    <span id="span2">
+        DDDDDDDDDDDDDDDDDD
+    </span>
+    </div>
+</body>
+
+</html>
